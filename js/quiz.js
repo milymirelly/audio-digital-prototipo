@@ -1,0 +1,18 @@
+const BANCO=[
+["O que é a taxa de amostragem?",["Quantas medidas do som por segundo","O volume do som","O tamanho do arquivo","O tipo de microfone"],0],
+["Qual taxa de amostragem usa o CD de áudio?",["8.000 Hz","22.050 Hz","44.100 Hz","96.000 Hz"],2],
+["Quantos níveis existem com 8 bits?",["16","256","65.536","1.024"],1],
+["Quantos níveis existem com 16 bits?",["256","4.096","65.536","1 milhão"],2],
+["O Teorema de Nyquist diz que a amostragem deve ser:",["Igual à frequência máxima","Pelo menos o dobro da frequência máxima","Metade da frequência máxima","Independente da frequência"],1],
+["Faixa aproximada da audição humana:",["20 Hz a 20 kHz","1 Hz a 100 Hz","20 kHz a 100 kHz","0 a 1 kHz"],0],
+["WAV é um formato:",["Sem compressão","Com perdas fortes","De instruções musicais","De vídeo"],0],
+["MP3 é um formato:",["Sem compressão","Com compressão com perdas","De imagem","Vetorial"],1],
+["FLAC é:",["Compressão sem perdas","Formato de vídeo","Um protocolo MIDI","Uma imagem"],0],
+["O arquivo MIDI armazena:",["O som gravado","Instruções de notas e execução","Imagens","Vídeo"],1],
+["Por que arquivos MIDI são pequenos?",["Têm baixa qualidade de imagem","Guardam instruções, não amostras","São compactados em ZIP","Não têm notas"],1],
+["Aumentar bits por amostra melhora:",["A resolução da amplitude (menos ruído de quantização)","A cor da imagem","A taxa de quadros","O número de canais"],0],
+["Tamanho aproximado de 1 min de áudio estéreo 44,1 kHz/16 bits:",["1 MB","10,6 MB","106 MB","500 KB"],1],
+["Com amostragem muito baixa ocorre:",["Aliasing (distorção)","Aumento de brilho","Mais graves","Nada"],0],
+["Imagens vetoriais (SVG) são feitas de:",["Pixels","Fórmulas matemáticas (formas)","Amostras sonoras","Quadros de vídeo"],1],
+["Um vídeo digital é composto por:",["Só áudio","Quadros em sequência e trilha de áudio","Só texto","Notas MIDI"],1],
+["Estéreo possui quantos canais?",["1","2","4","8"],1]];
