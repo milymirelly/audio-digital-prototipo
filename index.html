@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Áudio Digital para Sistemas Multimídia</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header><h1>🎧 Áudio Digital para Sistemas Multimídia</h1>
+<nav id="menu">
+<button data-s="inicio" class="on">Início</button><button data-s="conceitos">Conceitos</button><button data-s="imagens">Imagens</button>
+<button data-s="audio">Áudio</button><button data-s="midi">Música MIDI</button><button data-s="video">Vídeo</button>
+<button data-s="animacao">Animação</button><button data-s="quiz">Quiz</button></nav></header>
+<main>
+<section id="inicio" class="on"><h2>Bem-vindo!</h2>
+<p>Este software educacional ensina como o som vira dado digital. Navegue livremente pelo menu: não há ordem obrigatória.</p>
+<div class="cards"><a data-go="conceitos">📘 Conceitos</a><a data-go="animacao">🎞️ Simulador</a><a data-go="quiz">❓ Quiz</a></div></section>
+
+<section id="conceitos"><h2>Conceitos</h2>
+<details open><summary>Amostragem</summary>O som é analógico (contínuo). O computador mede a amplitude em intervalos regulares: a <b>taxa de amostragem</b> (Hz). CD: 44.100 Hz.</details>
+<details><summary>Quantização (profundidade de bits)</summary>Cada amostra recebe um valor numérico. 8 bits = 256 níveis; 16 bits = 65.536 níveis.</details>
+<details><summary>Teorema de Nyquist</summary>A taxa de amostragem deve ser pelo menos o dobro da maior frequência a registrar. Humanos ouvem até ~20 kHz, logo ≥ 40 kHz.</details>
+<details><summary>Tamanho do arquivo</summary>Tamanho = taxa × bits × canais × segundos ÷ 8. Ex.: 44.100 × 16 × 2 × 60 ÷ 8 ≈ 10,6 MB por minuto.</details>
+<details><summary>Formatos</summary>WAV (sem compressão), MP3/AAC (com perdas), FLAC (sem perdas), MIDI (instruções, não som).</details></section>
+
+<section id="imagens"><h2>Imagens</h2>
+<h3>Matricial (PNG, feita de pixels)</h3>
+<div class="row"><figure><img src="img/foto_original.png" alt="Imagem matricial original"><figcaption>Original 480×300</figcaption></figure>
+<figure><img src="img/foto_baixa_resolucao.png" alt="Imagem matricial pixelada"><figcaption>Reduzida para 40×25 (pixels visíveis, como poucas amostras no áudio)</figcaption></figure></div>
+<h3>Vetorial (SVG, feita de fórmulas)</h3>
+<figure><img src="img/onda.svg" alt="Onda sonora vetorial" id="svg" style="width:100%;max-width:480px"><figcaption>Arraste o controle para ampliar: o vetor não perde nitidez.</figcaption></figure>
+<input type="range" min="1" max="3" step="0.1" value="1" oninput="svg.style.width=(480*this.value)+'px'"></section>
+
+<section id="audio"><h2>Áudio digitalizado</h2>
+<p>Mesmo tom (440 Hz), duas qualidades. Compare!</p>
+<div class="row"><div><b>44.100 Hz / 16 bits</b><br><audio controls src="audio/tom_44k_16bit.wav"></audio></div>
+<div><b>8.000 Hz / 8 bits</b><br><audio controls src="audio/tom_8k_8bit.wav"></audio></div></div>
+<p>Tamanho: o arquivo de 16 bits/44,1 kHz tem ~5,5× mais dados que o de 8 bits/8 kHz.</p></section>
+
+<section id="midi"><h2>Música MIDI</h2>
+<p>MIDI guarda <b>notas e instruções</b> (qual nota, quando, quão forte), não o som gravado. Por isso o arquivo é minúsculo.</p>
+<button id="playMidi">▶ Tocar melodia</button> <a href="midi/melodia.mid" download>⬇ Baixar melodia.mid</a>
+<p id="midiInfo">Notas (número MIDI): 60 62 64 65 67 65 64 62 60 64 67 72</p></section>
+
+<section id="video"><h2>Vídeo digital</h2>
+<video controls width="640" src="video/amostragem.mp4" style="max-width:100%"></video>
+<p>Vídeo = sequência de quadros (30 fps aqui) + trilha de áudio sincronizada. Nele, mais pontos de amostra aparecem ao longo do tempo.</p></section>
+
+<section id="animacao"><h2>Simulador interativo</h2>
+<p>Altere a taxa de amostragem e veja a onda reconstruída (laranja) comparada à original (azul).</p>
+<canvas id="cv" width="640" height="240"></canvas><br>
+<label>Amostras por ciclo: <b id="vl">16</b></label> <input id="sr" type="range" min="2" max="40" value="16">
+<p id="dica"></p></section>
+
+<section id="quiz"><h2>Quiz</h2><div id="qbox"></div></section>
+</main>
+<footer>Protótipo de Sistemas Multimídia · Unidade 2</footer>
+<script src="js/quiz.js"></script><script src="js/app.js"></script></body></html>
+
+# Áudio Digital para Sistemas Multimídia — Protótipo
+
+Software educacional (HTML/CSS/JS) com navegação não-linear.
+Mídias: imagem matricial (PNG), vetorial (SVG), áudio (WAV), música (MIDI), vídeo (MP4) e animação (canvas interativo).
+Quiz: 17 perguntas no banco, 5 sorteadas por execução, com percentual final.
+
+## Como executar
+Abra `index.html` no navegador (ou use GitHub Pages).
+
+## Integrantes (ordem alfabética)
+- Nome Completo — Matrícula
