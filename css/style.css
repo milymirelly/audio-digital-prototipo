@@ -76,3 +76,4 @@ footer{color:#9aa3b8}
 .opt.no{background:#2e1018;color:#ff9bb0}
 #kb button{background:#1a1d29;color:#9aa3b8;box-shadow:0 4px 0 #000}
 svg g.on .s{fill:#dfe3ff}
+#nav .on{background:var(--ac);color:#fff}
