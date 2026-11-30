@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const seen=new Set();
 function go(n){$$('.mod').forEach(m=>m.classList.toggle('on',m.id==='m'+n));
  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.m==n));
- seen.add(n);$('#pt').textContent=seen.size+' de 5 módulos visitados';$('#pb').style.width=seen.size*20+'%';scrollTo(0,0)}
+ seen.add(+n);$$('#nav button').forEach(b=>b.classList.toggle('done',seen.has(+b.dataset.m)));$('#pt').textContent=seen.size+' de 5 módulos visitados';$('#pb').style.width=seen.size*20+'%';scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.m));
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));go(1);
 let ac;const ctx=()=>ac||(ac=new AudioContext());
@@ -15,12 +15,12 @@ function build(){stop();const c=ctx(),sr=+$('#fs').value,f=+$('#fr').value,w=$('
  const b=c.createBuffer(1,sr,sr),d=b.getChannelData(0);for(let i=0;i<sr;i++)d[i]=wave(w,(i*f/sr)%1);
  src=c.createBufferSource();src.buffer=b;src.loop=true;gn=c.createGain();gn.gain.value=$('#am').value/100;
  an=an||c.createAnalyser();an.fftSize=2048;src.connect(gn).connect(an).connect(c.destination);src.start()}
-$('#pl').onclick=()=>{on=!on;if(on)build();else stop();$('#pl').textContent=on?'⏹ Desligar':'▶ Ligar som'};
+$('#pl').onclick=()=>{on=!on;if(on)build();else stop();$('#pl').textContent=on?'Desligar':'Ligar som'};
 ['fr','wf','fs'].forEach(i=>$('#'+i).oninput=()=>{$('#frv').textContent=$('#fr').value;if(on)build()});
 $('#am').oninput=()=>{$('#amv').textContent=$('#am').value;if(gn)gn.gain.value=$('#am').value/100};
 $('#fa').onchange=e=>{const f=e.target.files[0];if(f)$('#pa').src=URL.createObjectURL(f)};
 const sc=$('#sc').getContext('2d');
-function scope(){const W=640,H=150;sc.clearRect(0,0,W,H);sc.strokeStyle='#4fd1ff';sc.lineWidth=2;sc.beginPath();
+function scope(){const W=640,H=150;sc.clearRect(0,0,W,H);sc.strokeStyle='#1a73e8';sc.lineWidth=2;sc.beginPath();
  if(on&&an){const d=new Uint8Array(an.fftSize);an.getByteTimeDomainData(d);for(let i=0;i<600;i++)sc.lineTo(i*W/600,d[i]/255*H)}
  else{sc.moveTo(0,H/2);sc.lineTo(W,H/2)}sc.stroke();requestAnimationFrame(scope)}scope();
 // ---------- Módulo 2: diagrama SVG + animação ----------
@@ -30,15 +30,15 @@ const TX=['Etapa 1: o microfone gera uma tensão elétrica que varia continuamen
 'Etapa 4: cada nível vira um número binário (PCM). O fluxo de bits por segundo é a taxa de bits (bitrate).'];
 $$('#dg g').forEach(g=>g.onclick=()=>{$$('#dg g').forEach(x=>x.classList.remove('on'));g.classList.add('on');$('#dgt').textContent=TX[g.dataset.s]});
 let run=true,ph=0;const cv=$('#cv').getContext('2d');
-$('#pz').onclick=()=>{run=!run;$('#pz').textContent=run?'⏸ Pausar':'▶ Continuar'};
+$('#pz').onclick=()=>{run=!run;$('#pz').textContent=run?'Pausar':'Continuar'};
 function anim(){const n=+$('#ns').value,B=+$('#bs').value,L=2**B,W=640,H=260,M=H/2,P=320;
  $('#nv').textContent=n;$('#bv').textContent=B+' ('+L+' níveis)';
- $('#ad').textContent=n<=2?'⚠ Aliasing: amostras insuficientes, a onda não pode ser reconstruída.':n<6?'Poucas amostras: a forma da onda se perde.':'Boa amostragem. Agora reduza os bits para ver os degraus.';
+ $('#ad').textContent=n<=2?'Atenção, aliasing: amostras insuficientes, a onda não pode ser reconstruída.':n<6?'Poucas amostras: a forma da onda se perde.':'Boa amostragem. Agora reduza os bits para ver os degraus.';
  const f=x=>Math.sin((x+ph)*2*Math.PI/P),q=v=>Math.round((v+1)/2*(L-1))/(L-1)*2-1,Y=v=>M-v*100;
- cv.clearRect(0,0,W,H);cv.lineWidth=2;cv.strokeStyle='#4fd1ff';cv.beginPath();for(let x=0;x<=W;x+=2)cv.lineTo(x,Y(f(x)));cv.stroke();
- const st=P/n;cv.strokeStyle='#ff7ab6';cv.beginPath();
+ cv.clearRect(0,0,W,H);cv.lineWidth=2;cv.strokeStyle='#1a73e8';cv.beginPath();for(let x=0;x<=W;x+=2)cv.lineTo(x,Y(f(x)));cv.stroke();
+ const st=P/n;cv.strokeStyle='#d93025';cv.beginPath();
  for(let x=0;x<W;x+=st){const v=q(f(x));cv.lineTo(x,Y(v));cv.lineTo(x+st,Y(v))}cv.stroke();
- cv.fillStyle='#ffc247';for(let x=0;x<=W;x+=st){cv.beginPath();cv.arc(x,Y(f(x)),4,0,7);cv.fill()}
+ cv.fillStyle='#e37400';for(let x=0;x<=W;x+=st){cv.beginPath();cv.arc(x,Y(f(x)),4,0,7);cv.fill()}
  if(run)ph+=1.2;requestAnimationFrame(anim)}anim();
 // ---------- Módulo 3: inspetor de pixels ----------
 const rc=$('#rc'),rx=rc.getContext('2d'),im=new Image();im.src='img/foto_original.png';
@@ -66,5 +66,5 @@ function ask(){const[q,o,c]=Q[qi];box.innerHTML='<p><b>Pergunta '+(qi+1)+' de 5<
   const n=document.createElement('button');n.textContent=qi<4?'Próxima →':'Ver resultado';n.onclick=()=>++qi<5?ask():end();box.append(n)};box.append(b)})}
 function end(){const p=ac2*20;box.innerHTML='<h3>Resultado: '+p+'% de acerto</h3><p>'+ac2+' de 5 corretas. '+(p>=80?'Excelente!':p>=60?'Bom, revise alguns pontos.':'Revise os módulos e tente de novo.')+'</p>'+
  (err.length?'<p class="tip">Para revisar:</p><ul>'+err.map(e=>'<li>'+e+'</li>').join('')+'</ul>':'');
- const a=document.createElement('button');a.textContent='🔄 Nova tentativa';a.onclick=start;const r=document.createElement('button');r.textContent='↺ Rever módulo 1';r.onclick=()=>go(1);box.append(a,' ',r)}
+ const a=document.createElement('button');a.textContent='Nova tentativa';a.onclick=start;const r=document.createElement('button');r.textContent='Rever módulo 1';r.onclick=()=>go(1);box.append(a,' ',r)}
 start();
