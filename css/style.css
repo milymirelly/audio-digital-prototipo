@@ -1,7 +1,7 @@
 :root{--bg:#eef1f6;--sf:#fff;--ink:#101828;--mu:#5b6578;--ln:#dde2ec;--ac:#3b4cf0;--ac2:#e9ecff;--co:#ff5a36;--ok:#12a05c;--no:#d92d4a;--scr:#0b1020;--r:16px;
 --hd:"Bricolage Grotesque",system-ui,sans-serif;--bd:"Figtree",system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 var(--bd)}
+body{margin:0;background:#12172b;color:var(--ink);font:400 1.02rem/1.65 var(--bd)}
 :focus-visible{outline:3px solid var(--co);outline-offset:2px}
 /* topo */
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 28px;background:var(--sf);border-bottom:1px solid var(--ln)}
