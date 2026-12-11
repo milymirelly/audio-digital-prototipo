@@ -13,6 +13,12 @@ const BANCO=[
 ["Aumentar bits por amostra melhora:",["A resolução da amplitude (menos ruído de quantização)","A cor da imagem","A taxa de quadros","O número de canais"],0],
 ["Tamanho aproximado de 1 min de áudio estéreo 44,1 kHz/16 bits:",["1 MB","10,6 MB","106 MB","500 KB"],1],
 ["Com amostragem muito baixa ocorre:",["Aliasing (distorção)","Aumento de brilho","Mais graves","Nada"],0],
-["Imagens vetoriais (SVG) são feitas de:",["Pixels","Fórmulas matemáticas (formas)","Amostras sonoras","Quadros de vídeo"],1],
 ["Um vídeo digital é composto por:",["Só áudio","Quadros em sequência e trilha de áudio","Só texto","Notas MIDI"],1],
-["Estéreo possui quantos canais?",["1","2","4","8"],1]];
+["Estéreo possui quantos canais?",["1","2","4","8"],1],
+["Uma gravação com taxa de amostragem de 8.000 Hz não guarda frequências acima de:",["2 kHz","4 kHz","8 kHz","16 kHz"],1],
+["Por que um arquivo MIDI é tão pequeno?",["Porque é muito comprimido","Porque guarda instruções (notas) e não o som gravado","Porque usa só 1 bit","Porque não tem tempo"],1],
+["Qual é a taxa de bits de um áudio mono a 44.100 Hz e 16 bits?",["88,2 kbps","352,8 kbps","705,6 kbps","1.411,2 kbps"],2],
+["Com poucos bits, a quantização causa principalmente:",["Perda dos agudos","Chiado (ruído de quantização)","Aumento do volume","Mudança de tom"],1],
+["Qual forma de onda tem só a frequência fundamental, sem harmônicos?",["Quadrada","Senoidal","Dente de serra","Triangular"],1],
+["O que o período T de uma onda mede?",["A altura da onda","A duração de um ciclo completo","O número de bits","O volume"],1],
+["Qual é a relação entre frequência e período?",["f = T","f = 1 / T","f = 2 × T","f = T²"],1]];

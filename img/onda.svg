@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" role="img" aria-label="Onda sonora vetorial"><rect width="480" height="200" fill="#12183a" rx="12"/><line x1="10" y1="100" x2="470" y2="100" stroke="#667" stroke-dasharray="4"/><path d="M10 100 C 70 10, 130 10, 190 100 S 310 190, 370 100 S 440 20, 470 100" fill="none" stroke="#50dcff" stroke-width="4"/><g fill="#ffc83c"><circle cx="70" cy="42" r="5"/><circle cx="130" cy="42" r="5"/><circle cx="250" cy="158" r="5"/><circle cx="310" cy="158" r="5"/></g><text x="14" y="190" fill="#fff" font-size="13" font-family="sans-serif">Amplitude x Tempo (vetor: escala sem perder qualidade)</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Inter,Arial,sans-serif">
+<title>Anatomia de uma onda sonora</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#173042"/></marker></defs>
+<rect width="760" height="340" rx="14" fill="#f4f8fb"/>
+<line x1="70" y1="150" x2="730" y2="150" stroke="#173042" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="70" y1="30" x2="70" y2="270" stroke="#173042" stroke-width="1.5"/>
+<line x1="70" y1="65" x2="730" y2="65" stroke="#b9ccd6" stroke-dasharray="5 5"/>
+<polyline points="70,150.0 74,139.3 78,128.9 82,118.7 86,109.1 90,100.0 94,91.8 98,84.5 102,78.2 106,73.1 110,69.2 114,66.5 118,65.2 122,65.2 126,66.5 130,69.2 134,73.1 138,78.2 142,84.5 146,91.8 150,100.0 154,109.1 158,118.7 162,128.9 166,139.3 170,150.0 174,160.7 178,171.1 182,181.3 186,190.9 190,200.0 194,208.2 198,215.5 202,221.8 206,226.9 210,230.8 214,233.5 218,234.8 222,234.8 226,233.5 230,230.8 234,226.9 238,221.8 242,215.5 246,208.2 250,200.0 254,190.9 258,181.3 262,171.1 266,160.7 270,150.0 274,139.3 278,128.9 282,118.7 286,109.1 290,100.0 294,91.8 298,84.5 302,78.2 306,73.1 310,69.2 314,66.5 318,65.2 322,65.2 326,66.5 330,69.2 334,73.1 338,78.2 342,84.5 346,91.8 350,100.0 354,109.1 358,118.7 362,128.9 366,139.3 370,150.0 374,160.7 378,171.1 382,181.3 386,190.9 390,200.0 394,208.2 398,215.5 402,221.8 406,226.9 410,230.8 414,233.5 418,234.8 422,234.8 426,233.5 430,230.8 434,226.9 438,221.8 442,215.5 446,208.2 450,200.0 454,190.9 458,181.3 462,171.1 466,160.7 470,150.0 474,139.3 478,128.9 482,118.7 486,109.1 490,100.0 494,91.8 498,84.5 502,78.2 506,73.1 510,69.2 514,66.5 518,65.2 522,65.2 526,66.5 530,69.2 534,73.1 538,78.2 542,84.5 546,91.8 550,100.0 554,109.1 558,118.7 562,128.9 566,139.3 570,150.0 574,160.7 578,171.1 582,181.3 586,190.9 590,200.0 594,208.2 598,215.5 602,221.8 606,226.9 610,230.8 614,233.5 618,234.8 622,234.8 626,233.5 630,230.8 634,226.9 638,221.8 642,215.5 646,208.2 650,200.0 654,190.9 658,181.3 662,171.1 666,160.7 670,150.0" fill="none" stroke="#087e8b" stroke-width="3.5" stroke-linejoin="round"/>
+<line x1="120" y1="148" x2="120" y2="67" stroke="#173042" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="130" y="113" font-size="15" font-weight="600" fill="#173042">Amplitude (A)</text>
+<line x1="120" y1="51" x2="320" y2="51" stroke="#173042" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="220" y="43" font-size="15" font-weight="600" text-anchor="middle" fill="#173042">Período (T)</text>
+<text x="730" y="172" font-size="13" text-anchor="end" fill="#536b7a">tempo (s)</text>
+<text x="62" y="69" font-size="12" text-anchor="end" fill="#536b7a">+1</text>
+<text x="62" y="239" font-size="12" text-anchor="end" fill="#536b7a">−1</text>
+<text x="62" y="154" font-size="12" text-anchor="end" fill="#536b7a">0</text>
+<rect x="470" y="272" width="250" height="56" rx="10" fill="#fff" stroke="#087e8b" stroke-width="1.5"/>
+<text x="595" y="298" font-size="20" font-weight="600" text-anchor="middle" fill="#173042">f = 1 / T</text>
+<text x="595" y="318" font-size="12" text-anchor="middle" fill="#536b7a">frequência em Hz = ciclos por segundo</text>
+</svg>

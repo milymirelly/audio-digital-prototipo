@@ -1,84 +1,236 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Áudio Digital para Sistemas Multimídia · Laboratório Interativo</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Laboratório de Áudio Digital</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
 <body>
-<header class="top"><div><small>Sistemas Multimídia · Unidade 2</small><h1><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Laboratório de Áudio Digital</h1></div>
-<div class="prog"><span id="pt">0 de 5 módulos visitados</span><div class="bar"><i id="pb"></i></div></div></header>
-<div class="wrap">
-<aside><nav id="nav">
-<button data-m="1" class="on"><b>1</b> O som e a onda</button>
-<button data-m="2"><b>2</b> Do analógico ao digital</button>
-<button data-m="3"><b>3</b> Formatos e pixels</button>
-<button data-m="4"><b>4</b> MIDI e vídeo</button>
-<button data-m="5"><b>5</b> Quiz final</button></nav>
-<div class="chk"><b>As 6 mídias</b><ul><li>Imagem matricial → mód. 3</li><li>Imagem vetorial → mód. 2</li><li>Áudio digitalizado → mód. 1</li><li>Música MIDI → mód. 4</li><li>Vídeo → mód. 4</li><li>Animação → mód. 2</li></ul>
-<small>Navegue em qualquer ordem.</small></div></aside>
-<main>
+    <header class="top">
+        <div class="in">
+            <div class="brand">
+                <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" />
+                    </svg>Laboratório de Áudio Digital</div><span class="prog" id="pt">0 de 5 módulos</span>
+            </div>
+            <nav id="nav"><button data-m="1" class="on">O som</button><button data-m="2">Digitalização</button><button
+                    data-m="3">Formatos</button><button data-m="4">MIDI</button><button data-m="5">Quiz</button></nav>
+        </div>
+        <div class="bar"><i id="pb"></i></div>
+    </header>
+    <main>
 
-<section class="mod on" id="m1"><h2>O som e a onda</h2>
-<p>Som é variação de pressão no ar. Para o computador guardá-lo, três características da onda importam:</p>
-<div class="grid3"><div class="card"><h4>Frequência</h4>Ciclos por segundo (Hz). Define se o som é grave ou agudo. Ouvimos de 20 Hz a 20 kHz.</div>
-<div class="card"><h4>Amplitude</h4>Altura da onda: o volume. Se passar do limite digital, o som “estoura” (clipping).</div>
-<div class="card"><h4>Timbre</h4>O formato da onda. É por ele que um violão e uma flauta soam diferentes na mesma nota.</div></div>
-<h3>Oscilador (áudio digitalizado)</h3>
-<div class="lab"><button id="pl">Ligar som</button>
-<label>Frequência <b id="frv">440</b> Hz<input id="fr" type="range" min="100" max="1500" value="440"></label>
-<label>Volume <b id="amv">30</b>%<input id="am" type="range" min="0" max="100" value="30"></label>
-<label>Timbre <select id="wf"><option value="sine">Senoidal</option><option value="square">Quadrada</option><option value="triangle">Triangular</option><option value="saw">Dente de serra</option></select></label>
-<label>Taxa de amostragem <select id="fs"><option value="44100">44.100 Hz (CD)</option><option value="22050">22.050 Hz (rádio)</option><option value="8000">8.000 Hz (telefone)</option></select></label>
-<canvas id="sc" width="640" height="150"></canvas>
-<p class="tip">Teste: timbre “Quadrada” + 8.000 Hz. Os agudos somem e o som fica abafado.</p></div>
-<h3>Gravações de exemplo</h3>
-<div class="row"><div><b>44.100 Hz / 16 bits</b><br><audio controls src="audio/tom_44k_16bit.wav"></audio></div>
-<div><b>8.000 Hz / 8 bits</b><br><audio controls src="audio/tom_8k_8bit.wav"></audio></div>
-<div><b>Seu áudio</b> (wav/mp3)<br><input type="file" id="fa" accept="audio/*"><br><audio controls id="pa"></audio></div></div>
-<div class="nx"><button data-go="5" class="alt">Ir ao quiz</button><button data-go="2">Próximo: digitalização →</button></div></section>
+        <section class="mod on" id="m1">
+            <p class="kicker">Módulo 1</p>
+            <h2>O som e a onda</h2>
+            <p class="lead">Som é variação de pressão no ar. Para o computador guardá-lo, três características da onda
+                importam.</p>
+            <div class="grid3">
+                <div class="card">
+                    <h4>Frequência</h4>Ciclos por segundo (Hz). Define se o som é grave ou agudo. Ouvimos de 20 Hz a 20
+                    kHz.
+                </div>
+                <div class="card">
+                    <h4>Amplitude</h4>A altura da onda, que é o volume. Se passar do limite digital, o som “estoura”
+                    (clipping).
+                </div>
+                <div class="card">
+                    <h4>Timbre</h4>O formato da onda. É por ele que um violão e uma flauta soam diferentes na mesma
+                    nota.
+                </div>
+            </div>
+            <figure class="slot"><img src="img/onda.svg"
+                    alt="Anatomia de uma onda sonora: amplitude, período e frequência">
+                <figcaption>Anatomia da onda: quanto menor o período T, mais ciclos por segundo e mais agudo o som.
+                </figcaption>
+                <div class="falta"><b>Imagem vetorial: anatomia da onda</b><span>Coloque o arquivo
+                        <code>img/onda.svg</code>. Desenhe a onda com amplitude, período e a fórmula f = 1/T e exporte
+                        em SVG (Inkscape, Canva ou Figma).</span></div>
+            </figure>
+            <h3>Oscilador: mude a onda e ouça</h3>
+            <div class="lab"><button id="pl">Ligar som</button>
+                <label>Frequência <b id="frv">440</b> Hz<input id="fr" type="range" min="100" max="1500"
+                        value="440"></label>
+                <label>Volume <b id="amv">30</b>%<input id="am" type="range" min="0" max="100" value="30"></label>
+                <label>Timbre<select id="wf">
+                        <option value="sine">Senoidal (só a fundamental)</option>
+                        <option value="square">Quadrada (harmônicos ímpares)</option>
+                        <option value="triangle">Triangular (ímpares, mais suave)</option>
+                        <option value="saw">Dente de serra (todos os harmônicos)</option>
+                    </select></label>
+                <label>Taxa de amostragem<select id="fs">
+                        <option value="44100">44.100 Hz (CD)</option>
+                        <option value="22050">22.050 Hz (rádio)</option>
+                        <option value="8000">8.000 Hz (telefone)</option>
+                    </select></label>
+                <canvas id="sc" width="640" height="150"></canvas>
+                <p class="tip">Teste: timbre “Quadrada” com 8.000 Hz. Os agudos somem e o som fica abafado. O módulo 2
+                    explica o porquê.</p>
+            </div>
+            <div class="nx"><button data-go="5" class="alt">Ir ao quiz</button><button data-go="2">Digitalização
+                    →</button></div>
+        </section>
 
-<section class="mod" id="m2"><h2>Do analógico ao digital</h2>
-<p>O conversor ADC faz duas coisas: <b>amostragem</b> (mede a onda em intervalos de tempo) e <b>quantização</b> (arredonda cada medida para um nível numérico).</p>
-<h3>Diagrama vetorial (SVG): clique nas etapas</h3>
-<svg id="dg" viewBox="0 0 720 120" role="img" aria-label="Etapas da digitalização">
-<g data-s="0"><rect x="5" y="20" width="160" height="80" rx="12"/><text x="85" y="55">1 Analógico</text><text x="85" y="78" class="s">onda contínua</text></g>
-<g data-s="1"><rect x="190" y="20" width="160" height="80" rx="12"/><text x="270" y="55">2 Amostragem</text><text x="270" y="78" class="s">fs ≥ 2·f</text></g>
-<g data-s="2"><rect x="375" y="20" width="160" height="80" rx="12"/><text x="455" y="55">3 Quantização</text><text x="455" y="78" class="s">2ⁿ níveis</text></g>
-<g data-s="3"><rect x="560" y="20" width="155" height="80" rx="12"/><text x="637" y="55">4 Código PCM</text><text x="637" y="78" class="s">10110010…</text></g>
-<path d="M165 60h25M350 60h25M535 60h25" stroke="currentColor" stroke-width="3"/></svg>
-<p id="dgt" class="box">Etapa 1: o microfone gera uma tensão elétrica que varia continuamente. Por ser SVG, este desenho pode ser ampliado sem perder nitidez.</p>
-<h3>Animação: amostragem e quantização</h3>
-<canvas id="cv" width="640" height="260"></canvas>
-<div class="lab"><button id="pz">Pausar</button>
-<label>Amostras por ciclo <b id="nv">12</b><input id="ns" type="range" min="2" max="32" value="12"></label>
-<label>Bits <b id="bv">3</b><input id="bs" type="range" min="1" max="8" value="3"></label>
-<p class="tip" id="ad"></p>
-<span class="lg"><i style="background:#1a73e8"></i>original <i style="background:#e37400"></i>amostras <i style="background:#d93025"></i>sinal quantizado</span></div>
-<div class="nx"><button data-go="1" class="alt">← Voltar</button><button data-go="3">Próximo: formatos →</button></div></section>
+        <section class="mod" id="m2">
+            <p class="kicker">Módulo 2</p>
+            <h2>Do analógico ao digital</h2>
+            <p class="lead">O conversor ADC faz duas coisas: a <b>amostragem</b> mede a onda em intervalos de tempo, e a
+                <b>quantização</b> arredonda cada medida para um nível numérico. O resultado é uma sequência de números,
+                o áudio digital.</p>
+            <h3>Assista ao vídeo</h3>
+            <video id="vd" controls preload="metadata" poster="video/capa.png" src="video/amostragem.mp4"></video>
+            <div class="chs"><button class="ch" data-t="0">0:00 Som analógico</button><button class="ch" data-t="2">0:02
+                    Amostragem</button><button class="ch" data-t="4">0:04 Quantização</button></div>
+            <h3>As quatro etapas</h3>
+            <svg id="dg" viewBox="0 0 720 120" role="img" aria-label="Etapas da digitalização">
+                <g data-s="0">
+                    <rect x="5" y="20" width="160" height="80" rx="14" /><text x="85" y="55">1 Analógico</text><text
+                        x="85" y="78" class="s">onda contínua</text>
+                </g>
+                <g data-s="1">
+                    <rect x="190" y="20" width="160" height="80" rx="14" /><text x="270" y="55">2 Amostragem</text><text
+                        x="270" y="78" class="s">fs ≥ 2·f</text>
+                </g>
+                <g data-s="2">
+                    <rect x="375" y="20" width="160" height="80" rx="14" /><text x="455" y="55">3
+                        Quantização</text><text x="455" y="78" class="s">2ⁿ níveis</text>
+                </g>
+                <g data-s="3">
+                    <rect x="560" y="20" width="155" height="80" rx="14" /><text x="637" y="55">4 Código PCM</text><text
+                        x="637" y="78" class="s">10110010…</text>
+                </g>
+                <path d="M165 60h25M350 60h25M535 60h25" stroke-width="2" />
+            </svg>
+            <p id="dgt" class="box">Clique em uma etapa. Etapa 1: o microfone gera uma tensão elétrica que varia
+                continuamente.</p>
+            <h3>Animação: amostragem e quantização</h3>
+            <figure class="slot"><img src="img/amostragem.gif"
+                    alt="Animação: a onda é amostrada e depois quantizada em degraus">
+                <figcaption>A onda é medida em pontos (amostragem) e cada ponto é arredondado para um nível
+                    (quantização).</figcaption>
+                <div class="falta"><b>Animação</b><span>Coloque o arquivo <code>img/amostragem.gif</code> (3 a 5
+                        segundos): a onda, depois os pontos de amostragem, depois os degraus da quantização. Canva
+                        (Baixar → GIF) ou Piskel.</span></div>
+            </figure>
+            <h3>Ouça a diferença</h3>
+            <p>É a mesma narração em duas qualidades. Com 8.000 Hz o limite de Nyquist é 4 kHz: tudo acima disso se
+                perde e a voz fica abafada.</p>
+            <div class="pair">
+                <figure class="slot">
+                    <div class="tag">44.100 Hz · 16 bits</div><audio controls src="audio/narracao.wav"></audio>
+                    <figcaption>Qualidade de CD</figcaption>
+                    <div class="falta"><b>Áudio: narração</b><span>Coloque <code>audio/narracao.wav</code>. Grave a voz
+                            de vocês no Audacity e exporte em WAV, mono, 44.100 Hz, 16 bits.</span></div>
+                </figure>
+                <figure class="slot">
+                    <div class="tag">8.000 Hz · 8 bits</div><audio controls src="audio/narracao_8k_8bit.wav"></audio>
+                    <figcaption>Qualidade de telefone</figcaption>
+                    <div class="falta"><b>Áudio: narração em baixa qualidade</b><span>Coloque
+                            <code>audio/narracao_8k_8bit.wav</code>. No Audacity, mude a taxa do projeto para 8000 Hz e
+                            exporte como “WAV 8-bit PCM”.</span></div>
+                </figure>
+            </div>
+            <h3>A forma de onda de perto</h3>
+            <figure class="slot"><img src="img/forma_de_onda.png"
+                    alt="Forma de onda da gravação no Audacity, ampliada até aparecerem as amostras">
+                <figcaption>Print da gravação no Audacity, ampliada até aparecerem as amostras (cada ponto é uma
+                    medida).</figcaption>
+                <div class="falta"><b>Imagem matricial: forma de onda</b><span>Coloque
+                        <code>img/forma_de_onda.png</code>. Tire um print da gravação no Audacity, dê bastante zoom e
+                        recorte no Paint, GIMP ou Photopea.</span></div>
+            </figure>
+            <div class="nx"><button data-go="1" class="alt">← Voltar</button><button data-go="3">Formatos →</button>
+            </div>
+        </section>
 
-<section class="mod" id="m3"><h2>Formatos e pixels</h2>
-<table><tr><th>Formato</th><th>Compressão</th><th>Uso</th></tr>
-<tr><td>WAV</td><td>nenhuma</td><td>edição e masterização</td></tr>
-<tr><td>FLAC</td><td>sem perdas</td><td>arquivo em alta qualidade</td></tr>
-<tr><td>MP3 / AAC</td><td>com perdas</td><td>streaming e podcasts</td></tr>
-<tr><td>MIDI</td><td>instruções</td><td>música em poucos KB</td></tr></table>
-<h3>Imagem matricial: inspetor de pixels</h3>
-<p>Uma imagem matricial é uma grade de pixels. Reduzir a resolução lembra uma amostragem pobre no áudio.</p>
-<canvas id="rc" width="480" height="300"></canvas>
-<div class="lab"><label>Pixelização (fator) <b id="kv">1</b>×<input id="k" type="range" min="1" max="24" value="1"></label>
-<p id="ri" class="tip"></p><label>Sua foto <input type="file" id="ff" accept="image/*"></label></div>
-<div class="nx"><button data-go="2" class="alt">← Voltar</button><button data-go="4">Próximo: MIDI e vídeo →</button></div></section>
+        <section class="mod" id="m3">
+            <p class="kicker">Módulo 3</p>
+            <h2>Formatos e tamanho</h2>
+            <p class="lead">O mesmo áudio pode ser guardado de formas bem diferentes. A escolha depende do que importa
+                mais: qualidade ou espaço.</p>
+            <div class="fmt">
+                <div class="card"><span class="tag">sem compressão</span>
+                    <h4>WAV</h4>Edição e masterização.
+                </div>
+                <div class="card"><span class="tag">sem perdas</span>
+                    <h4>FLAC</h4>Arquivo em alta qualidade.
+                </div>
+                <div class="card"><span class="tag">com perdas</span>
+                    <h4>MP3 / AAC</h4>Streaming e podcasts.
+                </div>
+                <div class="card"><span class="tag">instruções</span>
+                    <h4>MIDI</h4>Música em poucos KB.
+                </div>
+            </div>
+            <h3>Calculadora: quanto espaço o áudio ocupa?</h3>
+            <div class="lab"><label>Taxa de amostragem<select id="cf">
+                        <option value="8000">8.000 Hz</option>
+                        <option value="22050">22.050 Hz</option>
+                        <option value="44100" selected>44.100 Hz</option>
+                        <option value="48000">48.000 Hz</option>
+                        <option value="96000">96.000 Hz</option>
+                    </select></label>
+                <label>Profundidade<select id="cb">
+                        <option value="8">8 bits</option>
+                        <option value="16" selected>16 bits</option>
+                        <option value="24">24 bits</option>
+                    </select></label>
+                <label>Canais<select id="cc">
+                        <option value="1">1 (mono)</option>
+                        <option value="2" selected>2 (estéreo)</option>
+                    </select></label>
+                <label>Duração <b id="cmv">3</b> min<input id="cm" type="range" min="1" max="10" value="3"></label>
+                <p id="cr" class="box"></p>
+            </div>
+            <div class="nx"><button data-go="2" class="alt">← Voltar</button><button data-go="4">MIDI →</button></div>
+        </section>
 
-<section class="mod" id="m4"><h2>MIDI e vídeo</h2>
-<p>MIDI não guarda som: guarda ordens (“toque a nota 60, com força 90”). Por isso ocupa poucos KB.</p>
-<h3>Teclado MIDI</h3>
-<div class="lab"><label>Timbre <select id="tb"><option value="triangle">Piano elétrico</option><option value="square">Synth lead</option><option value="sawtooth">Baixo</option></select></label>
-<div id="kb"></div><button id="mp">Tocar melodia</button> <a href="midi/melodia.mid" download>Baixar melodia.mid</a>
-<pre id="mon">[MIDI] aguardando notas…</pre></div>
-<h3>Vídeo digital</h3>
-<video id="vd" controls src="video/amostragem.mp4"></video>
-<div class="row"><button class="ch" data-t="0">0:00 Ondas</button><button class="ch" data-t="1">0:01 Pontos</button><button class="ch" data-t="2">0:02 Mais amostras</button></div>
-<label class="tip">Seu vídeo <input type="file" id="fv" accept="video/*"></label>
-<div class="nx"><button data-go="3" class="alt">← Voltar</button><button data-go="5">Ir ao quiz →</button></div></section>
+        <section class="mod" id="m4">
+            <p class="kicker">Módulo 4</p>
+            <h2>MIDI: música em instruções</h2>
+            <p class="lead">MIDI não guarda som: guarda ordens, como “toque a nota 60, com força 90”. Quem produz o som
+                é o instrumento que lê o arquivo. Por isso ele ocupa poucos bytes, e dá para trocar o instrumento sem
+                regravar nada.</p>
+            <h3>A melodia de vocês</h3>
+            <figure class="slot"><audio controls src="audio/melodia.mp3"></audio>
+                <figcaption>A melodia criada por nós, tocada a partir do arquivo MIDI. <a href="midi/melodia.mid"
+                        download>Baixar melodia.mid</a></figcaption>
+                <div class="falta"><b>Música MIDI</b><span>Coloque <code>midi/melodia.mid</code> e
+                        <code>audio/melodia.mp3</code>. Componha de 8 a 16 notas no MuseScore (ou BandLab) e exporte nos
+                        dois formatos. Compare o tamanho dos dois arquivos e escreva aqui.</span></div>
+            </figure>
+            <h3>Teclado e monitor de mensagens</h3>
+            <div class="lab"><label>Timbre<select id="tb">
+                        <option value="triangle">Piano elétrico</option>
+                        <option value="square">Synth lead</option>
+                        <option value="sawtooth">Baixo</option>
+                    </select></label>
+                <div id="kb"></div>
+                <pre id="mon">[MIDI] aguardando notas…</pre>
+                <p class="tip">Cada tecla envia uma mensagem “Note On”. Troque o timbre e toque a mesma nota: a
+                    instrução é igual, o som muda.</p>
+            </div>
+            <div class="nx"><button data-go="3" class="alt">← Voltar</button><button data-go="5">Ir ao quiz →</button>
+            </div>
+        </section>
 
-<section class="mod" id="m5"><h2>Quiz final</h2><p id="qi"></p><div id="qbox"></div></section>
-</main></div>
-<footer>Protótipo de Sistemas Multimídia · Unidade 2</footer>
-<script src="js/quiz.js"></script><script src="js/app.js"></script></body></html>
+        <section class="mod" id="m5">
+            <p class="kicker">Módulo 5</p>
+            <h2>Quiz final</h2>
+            <p class="lead" id="qi"></p>
+            <div id="qbox"></div>
+        </section>
+    </main>
+    <footer>Protótipo de Sistemas Multimídia · Unidade 2</footer>
+    <script src="js/quiz.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
